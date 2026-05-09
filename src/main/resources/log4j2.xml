@@ -15,9 +15,9 @@
         </RollingFile>
     </Appenders>
     <Loggers>
-        <Root level="info">
+        <AsyncRoot level="info">
             <AppenderRef ref="Console"/>
             <AppenderRef ref="File"/>
-        </Root>
+        </AsyncRoot>
     </Loggers>
 </Configuration>

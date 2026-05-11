@@ -11,15 +11,18 @@ public class AppStartupRunner implements ApplicationRunner {
     private static final Logger LOG =
             LoggerFactory.getLogger(AppStartupRunner.class);
 
-    private final OomService oomService;
+    private final OomService memoryEaterService;
+    private final GenService logGenService;
 
-    public AppStartupRunner(OomService oomService) {
-        this.oomService = oomService;
+    public AppStartupRunner(OomService memoryEaterService, GenService logGenService) {
+        this.memoryEaterService = memoryEaterService;
+        this.logGenService = logGenService;
     }
 
     @Override
     public void run(ApplicationArguments args) throws Exception {
         LOG.info("Application started");
-        oomService.trigger();
+        logGenService.infiniteGeneration();
+        memoryEaterService.consumeMemory();
     }
 }

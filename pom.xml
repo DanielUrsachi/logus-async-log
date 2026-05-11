@@ -131,6 +131,7 @@
 							<artifactId>lombok</artifactId>
 						</exclude>
 					</excludes>
+					<jvmArguments>-Xms128m -Xmx128m</jvmArguments>
 				</configuration>
 			</plugin>
 			<plugin>

@@ -10,10 +10,10 @@ import java.util.List;
 @Service
 public class OomService {
     private static final Logger LOG = LoggerFactory.getLogger(OomService.class);
+    private final List<byte[]> sink = new ArrayList<>();
 
-    public void trigger() {
+    public void consumeMemory() {
         LOG.info("OomService: starting memory allocation");
-        List<byte[]> sink = new ArrayList<>();
         int iteration = 0;
         while (true) {
             sink.add(new byte[1024 * 1024]); // 1 MB per iteration
